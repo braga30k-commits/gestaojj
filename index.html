@@ -44,6 +44,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .belt span{flex:1}
 .video{margin:32px auto 0;max-width:860px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px -28px rgba(16,19,23,.5);position:relative}
 @media(max-width:640px){.video{margin-left:-20px;margin-right:-20px;border-radius:0}}
+.video.pe{aspect-ratio:9/16;max-width:420px;margin-left:auto;margin-right:auto;border-radius:16px}
 .video video{width:100%;height:100%;display:block}
 .video .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
 .video .soon b{font-family:Sora,sans-serif;font-size:1.2rem;display:block}
@@ -137,7 +138,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <p class="lead">Chamada, mensalidade, graduação e a conversa com o aluno num lugar só. O vídeo mostra em um minuto e meio.</p>
 
     <div class="video">
-      <video controls playsinline preload="metadata" poster="video/capa.jpg" src="video/gestaojj.mp4"></video>
+      <video id="filme" controls playsinline preload="metadata"></video>
+      <script>
+        // No celular entra o vídeo em pé; em tela larga, o deitado.
+        (function(){
+          var pe = window.matchMedia('(max-width: 700px)').matches, v = document.getElementById('filme');
+          if (pe) v.parentNode.classList.add('pe');
+          v.poster = pe ? 'video/capa-v.jpg' : 'video/capa.jpg';
+          v.src = pe ? 'video/gestaojj-vertical.mp4' : 'video/gestaojj.mp4';
+        })();
+      </script>
+      <noscript><a href="video/gestaojj.mp4">Assistir ao vídeo</a></noscript>
     </div>
     <div class="cta">
       <a class="btn wa big" data-msg="Olá, Patrick! Assisti ao vídeo do GestãoJJ e quero ver o sistema funcionando." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Quero ver funcionando</a>
