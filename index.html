@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GestãoJJ — sistema de gestão para academias de Jiu-Jitsu</title>
+<meta name="description" content="O sistema que organiza a academia de Jiu-Jitsu: chamada pela foto da turma, mensalidade com baixa automática, graduações e portal do aluno. Veja o vídeo e a lista do que ele faz e não faz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101317;--ink2:#3d444d;--mut:#6b7480;--line:#e4e7eb;--bg:#fff;--soft:#f5f6f8;--ac:#0e7a5f;--ac-soft:#e7f5f0;--warn:#9a5b00;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,5.4vw,3rem)}
+h2{font-size:clamp(1.5rem,4vw,2.1rem)}
+h3{font-size:1.08rem;letter-spacing:-.01em}
+p{color:var(--ink2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.narrow{max-width:720px}
+section{padding:64px 0}
+.soft{background:var(--soft)}
+.center{text-align:center}
+.eyebrow{font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+.lead{font-size:1.1rem;max-width:640px;margin:14px auto 0}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:700;text-decoration:none;color:var(--ink)}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-size:.72rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:9px 14px;font-size:.88rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;justify-content:center}
+
+/* hero + vídeo */
+.hero{padding:48px 0 56px}
+.belt{display:flex;height:6px;border-radius:3px;overflow:hidden;width:120px;margin:0 auto 20px}
+.belt span{flex:1}
+.video{margin:32px auto 0;max-width:860px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px -28px rgba(16,19,23,.5);position:relative}
+@media(max-width:640px){.video{margin-left:-20px;margin-right:-20px;border-radius:0}}
+.video video{width:100%;height:100%;display:block}
+.video .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
+.video .soon b{font-family:Sora,sans-serif;font-size:1.2rem;display:block}
+.video .soon small{color:#aab2bd}
+.play{width:64px;height:64px;border-radius:50%;background:#fff;margin:0 auto 14px;position:relative}
+.play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.note{font-size:.9rem;color:var(--mut);margin-top:14px}
+
+/* história */
+.story p+p{margin-top:12px}
+.sign{margin-top:18px;font-weight:600;color:var(--ink)}
+.fecho{max-width:900px;display:grid;gap:24px;text-align:center;justify-items:center}
+.fecho img{width:100%;max-width:340px;aspect-ratio:1/1;object-fit:cover;object-position:center top;border-radius:18px;display:block}
+.fecho .lead{margin-left:auto;margin-right:auto}
+@media(min-width:800px){.fecho{grid-template-columns:340px 1fr;gap:48px;align-items:center;text-align:left;justify-items:start}.fecho .cta{align-items:flex-start}.fecho .lead{margin-left:0}}
+.story{max-width:1000px}
+.story-grid{display:grid;gap:22px;margin-top:20px}
+.story-fotos .fotos{margin-top:0}
+@media(min-width:860px){.story-grid{grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}.story-fotos{position:sticky;top:84px}}
+.story p.big{font-family:Sora,sans-serif;font-weight:700;font-size:1.5rem;color:var(--ink);letter-spacing:-.02em;margin:22px 0}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
+.fotos img:only-child{grid-column:1/-1;aspect-ratio:4/3}
+
+/* cards */
+.grid{display:grid;gap:14px;margin-top:32px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:left}
+.card p{font-size:.94rem;margin-top:6px}
+.limit{border-left:3px solid var(--warn);border-radius:0 12px 12px 0}
+
+/* lista completa + faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:1.3rem;line-height:1;color:var(--mut)}
+details[open] summary::after{content:"–"}
+details p,details ul{margin-top:10px;font-size:.95rem;color:var(--ink2)}
+details ul{padding-left:20px}
+details li{margin-top:4px}
+.all{margin-top:28px;border:1px solid var(--line);border-radius:var(--r);padding:4px 20px;background:#fff;text-align:left}
+.all details:last-child{border-bottom:0}
+.all summary small{font-weight:400;color:var(--mut)}
+
+.btn.wa{background:#128c4a;border-color:#128c4a;gap:10px}
+.btn.wa:hover{background:#0f7a40}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.big{padding:16px 26px;font-size:1.05rem;width:100%;max-width:420px}
+.cta{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cta small{color:var(--mut);font-size:.86rem}
+.fotos{grid-template-columns:repeat(3,1fr)}
+.fotos img{aspect-ratio:1/1;object-position:center top}
+.fotos img:first-child{grid-column:1/-1;aspect-ratio:4/3}
+.fotos+small{display:block;margin-top:8px;color:var(--mut);font-size:.86rem}
+.launch{display:inline-block;background:var(--ac);color:#fff;font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.plans{display:grid;gap:14px;margin-top:32px;text-align:left}
+@media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr);align-items:start}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.plan.hot{border:2px solid var(--ink)}
+.plan h3{font-size:1.25rem}
+.plan .who{font-size:.9rem;color:var(--mut);margin-top:2px}
+.plan .val{font-family:Sora,sans-serif;font-weight:700;font-size:2.6rem;letter-spacing:-.03em;color:var(--ink);margin-top:14px;line-height:1}
+.plan .val small{font-size:1rem;font-weight:600;letter-spacing:0}
+.plan .year{font-size:.92rem;color:var(--ac);font-weight:600;margin-top:6px}
+.plan ul{list-style:none;margin:16px 0 20px;display:grid;gap:7px}
+.plan li{position:relative;padding-left:22px;font-size:.94rem;color:var(--ink2)}
+.plan li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:5px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
+.plan .btn{width:100%}
+.fine{font-size:.9rem;color:var(--mut);max-width:640px;margin:20px auto 0}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:.86rem;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo"><i>JJ</i>GestãoJJ</a>
+    <a class="btn sm wa" data-msg="Olá, Patrick! Vi a página do GestãoJJ e quero falar com você." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Contato</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO + VÍDEO -->
+<section class="hero center">
+  <div class="wrap">
+    <div class="belt" aria-hidden="true"><span style="background:#e9e9e9"></span><span style="background:#2457c5"></span><span style="background:#6b3fa0"></span><span style="background:#6b4423"></span><span style="background:#101317"></span></div>
+    <h1>O sistema que organiza a academia de Jiu-Jitsu inteira.</h1>
+    <p class="lead">Chamada, mensalidade, graduação e a conversa com o aluno num lugar só. O vídeo mostra em um minuto e meio.</p>
+
+    <div class="video">
+      <video controls playsinline preload="metadata" poster="video/capa.jpg" src="video/gestaojj.mp4"></video>
+    </div>
+    <div class="cta">
+      <a class="btn wa big" data-msg="Olá, Patrick! Assisti ao vídeo do GestãoJJ e quero ver o sistema funcionando." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Quero ver funcionando</a>
+      <small>Sem contagem regressiva, sem "últimas vagas", sem número inventado.</small>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="soft" id="historia">
+  <div class="wrap story">
+    <p class="eyebrow">Por que esta página existe</p>
+    <h2>Meu amigo não sabe que esta página existe.</h2>
+    <div class="story-grid">
+    <div class="story-fotos">
+    <div class="fotos">
+      <img src="fotos/f3.jpg" alt="Marcelo e Patrick sentados no tatame depois do treino">
+    </div>
+    <small>Marcelo, o cara que fez o sistema, e eu.</small>
+    </div>
+    <div class="story-text">
+    <p>Ele é daqueles caras que, quando resolve fazer uma coisa, só para quando fica FOD#! Foi assim que ele construiu este sistema, detalhe por detalhe.</p>
+    <p class="big">E nunca tentou vender.</p>
+    <p>Ele acredita que na internet só se dá bem quem engana. Que, para alguém se interessar, é preciso prometer demais, inventar número, forçar a barra. Como ele não aceita fazer isso, o sistema ficou guardado.</p>
+    <p>Eu acho que ele está errado. Para mim, este é o melhor sistema de gestão para academia de Jiu-Jitsu que existe, e um trabalho bem feito assim merece chegar em quem precisa dele.</p>
+    <p>Então fiz esta página sem contar para ele. Aqui tem o que o sistema faz, o que ele não faz, e mais nada.</p>
+    <p>Se der certo, não vai ser só uma venda. Vai ser a prova, para um cara que merece muito, de que ele não precisa enganar ninguém para dar uma vida ainda melhor para a família dele.</p>
+    <p class="sign">Patrick</p>
+    <div class="cta" style="align-items:flex-start">
+      <a class="btn wa big" data-msg="Olá, Patrick! Li a história do GestãoJJ e quero conversar com você." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- O ESSENCIAL -->
+<section id="essencial">
+  <div class="wrap center">
+    <p class="eyebrow">O essencial</p>
+    <h2>O que ele resolve no seu dia.</h2>
+    <div class="grid g2 g3">
+      <div class="card"><h3>A lista do dia</h3><p>Você abre o sistema e vê quem cobrar, quem sumiu do tatame e o que está acabando no estoque.</p></div>
+      <div class="card"><h3>Chamada pela foto</h3><p>A foto da turma no fim do treino lança a presença de quem foi reconhecido. A foto não fica guardada.</p></div>
+      <div class="card"><h3>Mensalidade</h3><p>O aluno paga por PIX, boleto ou cartão e a baixa é automática.</p></div>
+      <div class="card"><h3>Graduação</h3><p>O sistema conta os treinos e avisa quem já tem frequência para o próximo grau, no padrão IBJJF.</p></div>
+      <div class="card"><h3>Portal do aluno</h3><p>Pelo celular, o aluno paga, vê quanto falta para o grau e compra na lojinha.</p></div>
+      <div class="card"><h3>E o resto da academia</h3><p>Turmas, lojinha com estoque, folha dos professores, novos alunos e WhatsApp.</p></div>
+    </div>
+
+    <div class="all">
+      <details>
+        <summary>Ver a lista completa <small>18 telas, uma por uma</small></summary>
+        <ul>
+          <li><b>Central do Dia:</b> pendências automáticas (a cobrar, 1º pagamento, sumindo do tatame, estoque, pedido atrasado) e afazeres seus.</li>
+          <li><b>Painel:</b> receita, valor em aberto, alunos ativos, ocupação das turmas, mapa de calor da frequência e turmas mais lucrativas.</li>
+          <li><b>Alunos:</b> ficha com plano, responsáveis, documentos, situação financeira e histórico de faixas.</li>
+          <li><b>Presenças:</b> foto da turma, rosto na entrada, PIN, QR da aula ou lista manual; histórico por aluno e por turma.</li>
+          <li><b>Turmas e horários:</b> grade semanal, professor e auxiliares, vagas, lista de espera e mais de uma sede.</li>
+          <li><b>Graduações:</b> faixas adultas e infantis, aptos a graduar, regras por faixa e exames.</li>
+          <li><b>Técnicas:</b> 12 lições em 3D para o aluno revisar, com câmera livre e câmera lenta.</li>
+          <li><b>Avisos:</b> recados que aparecem no portal de todos os alunos.</li>
+          <li><b>Financeiro:</b> mensalidades geradas todo dia 1º, inadimplência e caixa com despesas.</li>
+          <li><b>Pagamentos:</b> PIX, boleto, cartão com assinatura, cobrança avulsa e estorno.</li>
+          <li><b>Comercial:</b> interessados, aula experimental e conversão em aluno.</li>
+          <li><b>Remuneração:</b> folha por valor fixo, % da mensalidade ou valor por aluno, com detalhamento por aluno.</li>
+          <li><b>Produtos e estoque:</b> tamanhos e cores, estoque mínimo e alerta de reposição.</li>
+          <li><b>Pedidos:</b> do pedido à entrega, inclusive os feitos pelo aluno no portal.</li>
+          <li><b>Financeiro da loja:</b> faturamento, custo e margem, separados do caixa da academia.</li>
+          <li><b>WhatsApp:</b> conversa com o aluno pelo número da academia.</li>
+          <li><b>Usuários:</b> login por pessoa e papéis (o professor não vê o financeiro), com registro de quem fez o quê.</li>
+          <li><b>Configurações e Ajuda:</b> planos, regras, bloqueio por atraso e um guia passo a passo em cada tela.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="cta">
+      <a class="btn wa big" data-msg="Olá, Patrick! Vi o que o GestãoJJ faz e tenho uma dúvida sobre uma funcionalidade." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Perguntar sobre uma função</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITES -->
+<section class="soft" id="limites">
+  <div class="wrap center">
+    <p class="eyebrow">Antes de contratar</p>
+    <h2>O que ele não faz.</h2>
+    <div class="grid g2">
+      <div class="card limit"><h3>É só para Jiu-Jitsu</h3><p>Faixas, graus e técnicas seguem o Jiu-Jitsu. Para outras modalidades, não serve.</p></div>
+      <div class="card limit"><h3>Receber online exige conta no Asaas</h3><p>PIX, boleto e cartão passam pela sua conta Asaas, que cobra as taxas dela à parte.</p></div>
+      <div class="card limit"><h3>O reconhecimento facial vem desligado</h3><p>É ativado a pedido da academia. Até lá, a chamada é por lista, PIN ou QR.</p></div>
+      <div class="card limit"><h3>A mensalidade vence no dia 10</h3><p>Sem cobrança proporcional: cada pagamento libera 30 dias de acesso.</p></div>
+    </div>
+    <div class="cta">
+      <a class="btn wa big" data-msg="Olá, Patrick! Li as limitações do GestãoJJ e quero saber se ele serve para a minha academia." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Ver se serve para a minha academia</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap narrow">
+    <div class="center"><p class="eyebrow">Dúvidas comuns</p><h2>Perguntas que todo professor faz.</h2></div>
+    <div style="margin-top:20px">
+      <details><summary>Preciso cadastrar o rosto de todo mundo antes?</summary><p>Não. Na primeira foto você vai dizendo quem é cada um. Da segunda em diante, a maioria entra sozinha.</p></details>
+      <details><summary>Vocês guardam a foto dos meus alunos?</summary><p>Não. Fica guardada uma sequência de números gerada a partir do rosto, usada só para comparar. E usar o rosto é escolha de cada aluno.</p></details>
+      <details><summary>E se a câmera falhar?</summary><p>Tem o PIN, o QR da aula e a chamada manual pela lista.</p></details>
+      <details><summary>O professor vê o financeiro?</summary><p>Não, a menos que você dê esse acesso.</p></details>
+      <details><summary>Os dados da minha academia se misturam com os de outra?</summary><p>Não. Cada academia tem o seu espaço separado.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="soft" id="planos">
+  <div class="wrap center">
+    <span class="launch">Oferta de lançamento</span>
+    <h2>Três planos. O preço é este.</h2>
+    <p class="lead">Alunos ilimitados em todos. Sem taxa de adesão.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Essencial</h3><p class="who">Para organizar o dia a dia</p>
+        <p class="val"><small>R$ </small>95<small>/mês</small></p>
+        <p class="year">ou R$ 80/mês no pacote anual (R$ 960 por ano)</p>
+        <ul><li>Lista do dia e painel</li><li>Alunos, turmas e horários</li><li>Chamada por lista, senha ou QR</li><li>Graduações</li><li>Mensalidade com PIX, boleto e cartão</li><li>Portal do aluno e avisos</li></ul>
+        <a class="btn wa" data-msg="Olá, Patrick! Quero contratar o plano Essencial do GestãoJJ." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Quero o Essencial</a>
+      </div>
+      <div class="plan hot">
+        <h3>Completo</h3><p class="who">Para quem quer a chamada pela foto</p>
+        <p class="val"><small>R$ </small>145<small>/mês</small></p>
+        <p class="year">ou R$ 120/mês no pacote anual (R$ 1.440 por ano)</p>
+        <ul><li>Tudo do Essencial</li><li>Chamada pela foto da turma</li><li>Reconhecimento facial</li><li>Lojinha com estoque e pedidos</li><li>Novos alunos e aula experimental</li><li>WhatsApp e técnicas em 3D</li></ul>
+        <a class="btn wa" data-msg="Olá, Patrick! Quero contratar o plano Completo do GestãoJJ." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Quero o Completo</a>
+      </div>
+      <div class="plan">
+        <h3>Equipe</h3><p class="who">Para academia com professores e mais de uma unidade</p>
+        <p class="val"><small>R$ </small>270<small>/mês</small></p>
+        <p class="year">ou R$ 230/mês no pacote anual (R$ 2.760 por ano)</p>
+        <ul><li>Tudo do Completo</li><li>Folha dos professores</li><li>Várias unidades</li><li>Financeiro da lojinha</li><li>Papéis personalizados</li><li>Registro de quem fez o quê</li></ul>
+        <a class="btn wa" data-msg="Olá, Patrick! Quero contratar o plano Equipe do GestãoJJ." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Quero o Equipe</a>
+      </div>
+    </div>
+    <p class="fine">Estes são preços promocionais de lançamento, para incentivar o começo do projeto. Eles podem subir depois; não existe data marcada e eu não vou inventar uma. As taxas do Asaas sobre PIX, boleto e cartão são cobradas por ele, à parte.</p>
+  </div>
+</section>
+
+<!-- FECHO -->
+<section id="contato">
+  <div class="wrap fecho">
+    <img src="fotos/f4.jpg" alt="Marcelo e Patrick em pé, lado a lado, de uniforme de treino" loading="lazy">
+    <div>
+      <h2>Ficou com vontade de testar?</h2>
+      <p class="lead">Me chama. Eu mostro o sistema funcionando e respondo o que você perguntar, inclusive se a resposta for "isso ele não faz".</p>
+      <div class="cta">
+        <a class="btn wa big" data-msg="Olá, Patrick! Vi a página do GestãoJJ até o fim e quero conversar." href="https://wa.me/5575999394993" target="_blank" rel="noopener">Chamar o Patrick no WhatsApp</a>
+        <small>(75) 99939-4993</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>GestãoJJ · sistema de gestão para academias de Jiu-Jitsu</span>
+    <span>Dúvidas: WhatsApp (75) 99939-4993</span>
+    <span>Música do vídeo: "Funkorama", de Kevin MacLeod (incompetech.com), licença CC BY 4.0</span>
+  </div>
+</footer>
+
+<script>
+// Botões de WhatsApp: cada um leva uma mensagem própria (assim dá para saber de qual parte da página veio o contato) e ganha o ícone.
+document.querySelectorAll('a.wa').forEach(function(a){
+  a.href = 'https://wa.me/5575999394993?text=' + encodeURIComponent(a.dataset.msg || '');
+  a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7.1-1.8c1.8 1 3.8 1.5 5.9 1.5 7.2 0 13-5.6 13-12.6S23.2 3 16 3zm6.9 17.3c-.3.9-1.7 1.7-2.4 1.8-.6.1-1.4.1-4.3-1-3.6-1.500-6-5.200-6.100-5.400-.2-.3-1.500-2-1.500-3.800 0-1.800.9-2.600 1.300-3 .3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6l1.100 2.600c.1.2.1.4 0 .6-.1.2-.2.4-.3.6l-.5.6c-.2.2-.4.4-.2.7.2.4.9 1.500 1.900 2.400 1.300 1.200 2.400 1.500 2.800 1.700.3.1.5.1.7-.1.2-.2.8-1 1.100-1.300.2-.3.5-.3.8-.2l2.400 1.200c.3.2.6.2.7.4.1.2.1.9-.1 1.700z"/></svg>');
+});
+</script>
+</body>
+</html>
